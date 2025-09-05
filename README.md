@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 내 테슬라 라이프 도우미 (웹 버전)
 
-## Getting Started
+테슬라 차량 오너를 위한 목적지 전송 도우미 웹 애플리케이션입니다. 웹에서 목적지를 입력하고 테슬라 차량으로 전송하는 기능을 시뮬레이션합니다.
 
-First, run the development server:
+⚠️ **주의**: 이 앱은 연습용 프로젝트이며, 실제 테슬라 API와 연동되지 않습니다. 모든 전송 기능은 시뮬레이션입니다.
+
+## 주요 기능
+
+- 🚗 **목적지 전송**: 웹에서 입력한 목적지를 테슬라로 전송 (Mock)
+- ⭐ **즐겨찾기**: 자주 가는 장소를 저장하고 빠르게 재사용
+- 📍 **최근 목적지**: 최근에 전송한 목적지 3개를 자동 저장
+- 📱 **반응형 디자인**: 모바일과 데스크톱에서 최적화된 UX
+- 🌙 **다크 모드**: 시스템 설정에 따른 자동 테마 전환
+
+## 기술 스택
+
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **UI Components**: shadcn/ui
+- **Icons**: Lucide React
+- **Notifications**: Sonner
+- **Storage**: LocalStorage (브라우저 로컬 저장소)
+
+## 시작하기
+
+### 1. 의존성 설치
+
+```bash
+npm install
+```
+
+### 2. 개발 서버 실행
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+브라우저에서 [http://localhost:3000](http://localhost:3000)을 열어 애플리케이션을 확인하세요.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. 빌드
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+## 페이지 구조
 
-To learn more about Next.js, take a look at the following resources:
+- **홈** (`/`): 프로젝트 소개 및 빠른 목적지 전송
+- **목적지** (`/destinations`): 목적지 입력 및 최근 목적지 관리
+- **즐겨찾기** (`/favorites`): 즐겨찾기 목록 관리
+- **소개** (`/about`): 프로젝트 정보 및 사용법
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 프로젝트 구조
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+├── app/                    # Next.js App Router 페이지
+│   ├── page.tsx           # 홈 페이지
+│   ├── destinations/      # 목적지 관리 페이지
+│   ├── favorites/         # 즐겨찾기 페이지
+│   └── about/            # 소개 페이지
+├── components/            # 재사용 가능한 컴포넌트
+│   ├── ui/               # shadcn/ui 컴포넌트
+│   └── navigation.tsx    # 네비게이션 컴포넌트
+└── lib/                  # 유틸리티 및 서비스
+    ├── storage.ts        # LocalStorage 관리 서비스
+    └── utils.ts          # 유틸리티 함수
+```
 
-## Deploy on Vercel
+## 데이터 저장
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+이 애플리케이션은 서버 없이 브라우저의 LocalStorage를 사용하여 데이터를 저장합니다:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **최근 목적지**: 최대 3개까지 저장
+- **즐겨찾기**: 무제한 저장 (브라우저 용량 한도 내)
+
+## 개발자
+
+**홍은호** - 웹 개발자
+
+---
+
+이 프로젝트는 Next.js 학습 및 포트폴리오 목적으로 제작되었습니다.
